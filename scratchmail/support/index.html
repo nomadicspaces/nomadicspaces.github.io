@@ -1,0 +1,129 @@
+<!doctype html>
+<!--
+  The support page, in English and Spanish. One file, no requests and no scripts: the content policy below forbids both.
+  English shows first. A link that ends in #es shows Spanish, with CSS alone, so the Spanish section has to come first here.
+-->
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; base-uri 'none'; form-action 'none'">
+<meta name="referrer" content="no-referrer">
+<meta name="format-detection" content="telephone=no">
+<meta name="color-scheme" content="dark">
+<meta name="theme-color" content="#2F4E4A">
+<title>Scratchmail: Support / Ayuda</title>
+<style>
+  :root {
+    --counter: #2F4E4A; --counter-edge: #24403C; --paper: #F3EBD6; --receipt: #FBF8EF; --ink: #26252C;
+    --key: #1C2440; --loud: #D6381F; --warm: #EBAA1B; --shadow: #10201E;
+  }
+  * { box-sizing: border-box; margin: 0; }
+  body {
+    min-height: 100vh; padding: max(24px, env(safe-area-inset-top)) 20px max(32px, env(safe-area-inset-bottom));
+    background: var(--counter) repeating-linear-gradient(0deg, transparent 0 47px, var(--counter-edge) 47px 48px);
+    color: var(--receipt); font: 17px/1.5 "Courier New", Courier, monospace; -webkit-text-size-adjust: 100%;
+  }
+  main { max-width: 620px; margin: 0 auto; }
+  .big { font-family: "Rockwell", "Roboto Slab", "Arial Black", serif; font-weight: 800; text-transform: uppercase; letter-spacing: .01em; line-height: 1.1; }
+
+  #es { display: none; }
+  #es:target { display: block; }
+  #es:target ~ #en { display: none; }
+
+  .sign { font-size: clamp(30px, 10vw, 46px); color: var(--warm); text-shadow: 3px 3px 0 var(--shadow); }
+  .tabs { display: flex; gap: 14px; margin: 18px 0 24px; }
+  .tab { padding: 10px 16px; background: var(--paper); color: var(--key); border: 3px solid var(--key); box-shadow: 4px 5px 0 var(--shadow); font-weight: 700; text-decoration: none; }
+  .tab.here { background: var(--loud); color: #FFFFFF; }
+  .button { display: block; margin-top: 26px; padding: 16px; text-align: center; text-decoration: none; font-weight: 700; background: var(--loud); color: #FFFFFF; border: 3px solid var(--key); box-shadow: 4px 5px 0 var(--shadow); }
+  a:focus-visible { outline: 3px solid #FFA22B; outline-offset: 3px; }
+
+  .slip { background: var(--receipt); color: var(--ink); padding: 28px 22px 30px; box-shadow: 5px 6px 0 var(--shadow); overflow-wrap: anywhere; }
+  .slip h2 { font-size: 26px; }
+  .slip h3 { margin-top: 24px; padding-top: 20px; border-top: 2px dashed #8B8A86; font-size: 18px; color: #B92E19; }
+  .slip p { margin-top: 10px; }
+  .slip ol { margin-top: 10px; padding-left: 1.6em; }
+  footer { margin-top: 26px; font-size: 14px; color: #D9E2DD; }
+  footer a { color: inherit; }
+</style>
+</head>
+<body>
+<main>
+
+<section id="es" lang="es">
+  <h1 class="big sign">Scratchmail</h1>
+  <nav class="tabs" aria-label="Idioma">
+    <a class="tab" href="#en" lang="en">English</a>
+    <a class="tab here" href="#es" aria-current="true">Español</a>
+  </nav>
+  <article class="slip">
+    <h2 class="big">Ayuda</h2>
+    <p>Scratchmail hace boletos de rasca como los de los 90, con tu noticia bajo la lámina. Tú la escribes y envías un enlace. La otra persona rasca en su iPhone. También puedes pasarle el móvil y grabar su cara mientras rasca. Es una tarjeta, sin dinero de por medio. Funciona en iPhone con iOS 18 o posterior.</p>
+
+    <h3>El enlace no abre el boleto</h3>
+    <ol>
+      <li>Copia el mensaje entero en el que venía.</li>
+      <li>Abre Scratchmail. Si sale la introducción, toca Saltar.</li>
+      <li>En el mostrador, busca "¿Tienes un boleto?" y toca Pegar.</li>
+    </ol>
+    <p>Si dice que ahí no hay ningún boleto, al enlace le falta un trozo. Pide que te lo manden otra vez. Si te pide actualizar, el boleto se hizo con una versión más nueva. Actualiza Scratchmail en la App Store.</p>
+
+    <h3>La otra persona no tiene la app</h3>
+    <p>El enlace le abre una página con el boleto sin rascar, tu nombre y la frase de fuera. La noticia no sale. Ahí mismo tiene el camino a la App Store. Cuando instale Scratchmail, que vuelva a tocar el enlace. El boleto no caduca.</p>
+
+    <h3>Recuperar la compra</h3>
+    <p>En el mostrador, toca Ajustes y luego "Restaurar una compra". Usa la misma cuenta de Apple con la que compraste. Scratchmail Sin Límites se paga una vez y no es una suscripción. En Familia no está activado.</p>
+
+    <h3>La cámara y el micrófono</h3>
+    <p>Scratchmail solo los pide cuando pasas el móvil y tocas "Sí, a grabar". Si dijiste que no y has cambiado de idea, abre los Ajustes del iPhone, busca Scratchmail y activa Cámara y Micrófono. Sin micrófono, el clip sale mudo. Sin cámara no hay clip, pero se rasca igual.</p>
+
+    <h3>Dónde se guardan los clips</h3>
+    <p>En ningún sitio, hasta que tú decides. Toca "Compartir el clip" y guárdalo en Fotos o en Archivos, o envíalo. Si sales sin compartirlo, se borra y no se puede recuperar.</p>
+
+    <h3>Borrar tus datos</h3>
+    <p>Borra la app. Lo que guarda está solo en tu iPhone y desaparece con ella. Nosotros no tenemos ninguna copia. Los boletos que ya has enviado van dentro de sus enlaces, así que siguen en esos mensajes.</p>
+  </article>
+  <a class="button" href="https://apps.apple.com/app/id6842358614">Scratchmail en la App Store</a>
+  <footer><a href="../privacy/#es">Privacidad</a> · © 2026 Nomadic Spaces</footer>
+</section>
+
+<section id="en" lang="en">
+  <h1 class="big sign">Scratchmail</h1>
+  <nav class="tabs" aria-label="Language">
+    <a class="tab here" href="#en" aria-current="true">English</a>
+    <a class="tab" href="#es" lang="es">Español</a>
+  </nav>
+  <article class="slip">
+    <h2 class="big">Support</h2>
+    <p>Scratchmail makes 90s-style scratch-off tickets with your news under the foil. You write it and send a link. They scratch it on their own iPhone. Or you pass them your phone and film their face while they scratch. It's a card, and no money is involved. It needs an iPhone with iOS 18 or later.</p>
+
+    <h3>The link won't open the ticket</h3>
+    <ol>
+      <li>Copy the whole message it came in.</li>
+      <li>Open Scratchmail. If the introduction is showing, tap Skip.</li>
+      <li>On the counter, find "Got a ticket?" and tap Paste.</li>
+    </ol>
+    <p>If it says there's no ticket in that, part of the link is missing. Ask them to send it again. If it asks you to update, the ticket was made with a newer version. Update Scratchmail in the App Store.</p>
+
+    <h3>They don't have the app</h3>
+    <p>The link opens a page with the sealed ticket, your name and the line on the outside. It doesn't show the news. The way to the App Store is on the same page. Once they have Scratchmail, they tap the link again. The ticket doesn't go off.</p>
+
+    <h3>Restoring your purchase</h3>
+    <p>On the counter, tap Settings, then "Restore a purchase". Use the Apple Account you bought it with. Scratchmail Unlimited is paid for once and is not a subscription. Family Sharing is off.</p>
+
+    <h3>The camera and microphone</h3>
+    <p>Scratchmail asks for them only when you hand the phone over and tap "Film it". If you said no and changed your mind, open the iPhone's Settings, find Scratchmail, and turn on Camera and Microphone. Without the microphone, the clip is silent. Without the camera there's no clip, but the scratching works the same.</p>
+
+    <h3>Where clips are saved</h3>
+    <p>Nowhere, until you decide. Tap "Share the clip" and save it to Photos or Files, or send it. If you leave without sharing it, it's deleted and can't be brought back.</p>
+
+    <h3>Deleting your data</h3>
+    <p>Delete the app. What it keeps is only on your iPhone and goes with it. We have no copy. Tickets you already sent live inside their links, so they stay in those messages.</p>
+  </article>
+  <a class="button" href="https://apps.apple.com/app/id6842358614">Scratchmail on the App Store</a>
+  <footer><a href="../privacy/">Privacy</a> · © 2026 Nomadic Spaces</footer>
+</section>
+
+</main>
+</body>
+</html>

@@ -1,0 +1,147 @@
+<!doctype html>
+<!--
+  The privacy policy, in English and Spanish. One file, no requests and no scripts: the content policy below forbids both.
+  English shows first. A link that ends in #es shows Spanish, with CSS alone, so the Spanish section has to come first here.
+  The text is privacy-policy.md.
+-->
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; base-uri 'none'; form-action 'none'">
+<meta name="referrer" content="no-referrer">
+<meta name="format-detection" content="telephone=no">
+<meta name="color-scheme" content="dark">
+<meta name="theme-color" content="#2F4E4A">
+<title>Scratchmail: Privacy / Privacidad</title>
+<style>
+  :root {
+    --counter: #2F4E4A; --counter-edge: #24403C; --paper: #F3EBD6; --receipt: #FBF8EF; --ink: #26252C;
+    --key: #1C2440; --loud: #D6381F; --warm: #EBAA1B; --shadow: #10201E;
+  }
+  * { box-sizing: border-box; margin: 0; }
+  body {
+    min-height: 100vh; padding: max(24px, env(safe-area-inset-top)) 20px max(32px, env(safe-area-inset-bottom));
+    background: var(--counter) repeating-linear-gradient(0deg, transparent 0 47px, var(--counter-edge) 47px 48px);
+    color: var(--receipt); font: 17px/1.5 "Courier New", Courier, monospace; -webkit-text-size-adjust: 100%;
+  }
+  main { max-width: 620px; margin: 0 auto; }
+  .big { font-family: "Rockwell", "Roboto Slab", "Arial Black", serif; font-weight: 800; text-transform: uppercase; letter-spacing: .01em; line-height: 1.1; }
+
+  #es { display: none; }
+  #es:target { display: block; }
+  #es:target ~ #en { display: none; }
+
+  .sign { font-size: clamp(30px, 10vw, 46px); color: var(--warm); text-shadow: 3px 3px 0 var(--shadow); }
+  .tabs { display: flex; gap: 14px; margin: 18px 0 24px; }
+  .tab { padding: 10px 16px; background: var(--paper); color: var(--key); border: 3px solid var(--key); box-shadow: 4px 5px 0 var(--shadow); font-weight: 700; text-decoration: none; }
+  .tab.here { background: var(--loud); color: #FFFFFF; }
+  a:focus-visible { outline: 3px solid #FFA22B; outline-offset: 3px; }
+
+  .slip { background: var(--receipt); color: var(--ink); padding: 28px 22px 30px; box-shadow: 5px 6px 0 var(--shadow); overflow-wrap: anywhere; }
+  .slip h2 { font-size: 26px; }
+  .slip h3 { margin-top: 24px; padding-top: 20px; border-top: 2px dashed #8B8A86; font-size: 18px; color: #B92E19; }
+  .slip p { margin-top: 10px; }
+  .slip .date { font-size: 14px; }
+  footer { margin-top: 26px; font-size: 14px; color: #D9E2DD; }
+  footer a { color: inherit; }
+</style>
+</head>
+<body>
+<main>
+
+<section id="es" lang="es">
+  <h1 class="big sign">Scratchmail</h1>
+  <nav class="tabs" aria-label="Idioma">
+    <a class="tab" href="#en" lang="en">English</a>
+    <a class="tab here" href="#es" aria-current="true">Español</a>
+  </nav>
+  <article class="slip">
+    <h2 class="big">Política de privacidad</h2>
+    <p class="date">Última actualización: 3 de diciembre de 2026</p>
+    <p>En resumen: Scratchmail no recoge nada. No hay cuentas, ni rastreo, ni anuncios, y no tenemos ningún servidor.</p>
+
+    <h3>Tus boletos</h3>
+    <p>Todo lo que lleva un boleto viaja dentro de su enlace. La parte con tus palabras va detrás de una almohadilla (#), que los navegadores nunca envían a la web. El boleto no está cifrado, así que quien tenga el enlace puede abrirlo. Mándaselo solo a quien le toca.</p>
+    <p>Tú eliges la app que lleva el enlace, por ejemplo Mensajes. Esa app tiene su propia política de privacidad.</p>
+
+    <h3>La cámara y el micrófono</h3>
+    <p>Scratchmail solo los usa cuando pasas el móvil, solo si has dicho que sí y solo mientras la luz roja REC está encendida. La grabación se queda en este iPhone hasta que la compartes, y si no la compartes se borra.</p>
+
+    <h3>Las fotos</h3>
+    <p>Las eliges de una en una en el selector de Apple. Scratchmail nunca ve el resto de tu fototeca, y una foto bajo la lámina nunca va en un enlace. Si guardas un boleto o un clip en Fotos, la app puede añadirlo, pero no puede leer tu fototeca.</p>
+
+    <h3>El portapapeles</h3>
+    <p>Scratchmail solo lo lee cuando tocas Pegar.</p>
+
+    <h3>Las compras</h3>
+    <p>Del pago se encarga Apple. Nosotros no vemos ni tu nombre ni tu tarjeta.</p>
+
+    <h3>Lo que se guarda en tu iPhone</h3>
+    <p>Tus ajustes, el último nombre con el que firmaste y el boleto que estabas escribiendo, sin su foto. Si borras la app, desaparecen.</p>
+
+    <h3>Nuestras páginas web</h3>
+    <p>Si Scratchmail no está instalada, el enlace de un boleto abre una página web. Esa página y esta no cargan nada más, no usan cookies y no tienen analíticas. La página del boleto lo lee en tu navegador y no lo manda a ningún sitio.</p>
+    <p>GitHub aloja las páginas. Como cualquier alojamiento web, puede registrar la dirección IP de quien las visita. El boleto nunca le llega, y nosotros no recibimos esos registros.</p>
+
+    <h3>Menores</h3>
+    <p>Scratchmail no recoge datos de nadie, tampoco de menores.</p>
+
+    <h3>Cambios</h3>
+    <p>Si esta política cambia, la nueva versión y su fecha estarán en esta página.</p>
+
+    <h3>Quiénes somos</h3>
+    <p>Scratchmail es una app publicada por Nomadic Spaces.</p>
+  </article>
+  <footer><a href="../support/#es">Ayuda</a> · © 2026 Nomadic Spaces</footer>
+</section>
+
+<section id="en" lang="en">
+  <h1 class="big sign">Scratchmail</h1>
+  <nav class="tabs" aria-label="Language">
+    <a class="tab here" href="#en" aria-current="true">English</a>
+    <a class="tab" href="#es" lang="es">Español</a>
+  </nav>
+  <article class="slip">
+    <h2 class="big">Privacy policy</h2>
+    <p class="date">Last updated 3 December 2026</p>
+    <p>The short version: Scratchmail collects nothing. There is no account, no tracking and no adverts, and we run no server.</p>
+
+    <h3>Your tickets</h3>
+    <p>Everything on a ticket travels inside its link. The part with your words comes after a # sign, which browsers never send to the website. The ticket is not encrypted, so anyone who has the link can open it. Send it only to the people it is for.</p>
+    <p>You choose the app that carries the link, such as Messages. That app has its own privacy policy.</p>
+
+    <h3>The camera and microphone</h3>
+    <p>Scratchmail uses them only when you hand the phone over, only after you say yes, and only while the red REC light is on. The film stays on this iPhone until you share it, and is deleted if you don't.</p>
+
+    <h3>Photos</h3>
+    <p>You choose them one at a time in Apple's own picker. Scratchmail never sees the rest of your library, and a photo under the foil never goes in a link. If you save a ticket or a clip to Photos, the app can add it but can't read your library.</p>
+
+    <h3>The clipboard</h3>
+    <p>Scratchmail reads it only when you tap Paste.</p>
+
+    <h3>Buying</h3>
+    <p>Apple handles the payment. We never see your name or your card.</p>
+
+    <h3>Kept on your iPhone</h3>
+    <p>Your switches, the name you last signed with, and the ticket you were writing, without its photo. Delete the app and they are gone.</p>
+
+    <h3>Our web pages</h3>
+    <p>A ticket link opens a web page if Scratchmail isn't installed. That page and this one load nothing else, set no cookies and have no analytics. The ticket page reads the ticket in your browser and sends it nowhere.</p>
+    <p>GitHub hosts the pages. Like any web host, it may log the IP address of people who visit them. It never gets the ticket, and we don't receive those logs.</p>
+
+    <h3>Children</h3>
+    <p>Scratchmail collects no data from anyone, children included.</p>
+
+    <h3>Changes</h3>
+    <p>If this policy changes, the new version and its date will be on this page.</p>
+
+    <h3>Who we are</h3>
+    <p>Scratchmail is published by Nomadic Spaces.</p>
+  </article>
+  <footer><a href="../support/">Support</a> · © 2026 Nomadic Spaces</footer>
+</section>
+
+</main>
+</body>
+</html>
