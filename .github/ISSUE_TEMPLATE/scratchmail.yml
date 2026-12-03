@@ -1,0 +1,29 @@
+name: Scratchmail support
+description: A question or a problem with the Scratchmail app. ¿Una pregunta o un problema con Scratchmail?
+title: "[Scratchmail] "
+labels: ["scratchmail"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thanks for writing. **This page is public.** Don't include your full name, email, phone number, a ticket link or the news on a ticket.
+
+        Gracias por escribir. **Esta página es pública.** No pongas tu nombre completo, correo, teléfono, el enlace de un boleto ni la noticia de un boleto.
+  - type: textarea
+    id: what
+    attributes:
+      label: What happened? / ¿Qué ha pasado?
+      description: What you did, what you expected, and what you saw instead. / Qué hiciste, qué esperabas y qué pasó.
+    validations:
+      required: true
+  - type: input
+    id: device
+    attributes:
+      label: iPhone and iOS version / iPhone y versión de iOS
+      placeholder: "iPhone 16, iOS 27.1"
+  - type: input
+    id: version
+    attributes:
+      label: Scratchmail version / Versión de Scratchmail
+      description: Settings, at the bottom. / Ajustes, abajo del todo.
+      placeholder: "1.0"
