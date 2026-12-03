@@ -1,0 +1,256 @@
+<!doctype html>
+<!--
+  What a ticket link opens where Scratchmail is not installed.
+
+  One file, no requests: the styles, the scripts and the pictures are all in here, and the content policy below forbids
+  everything else. The ticket is after the # in the link. Browsers never send that part to a server, so nobody but the
+  person holding the link can read it.
+
+  The first script reads tickets in the format of Scratchmail/Cards/CardLink.swift. It checks the bytes and the checksum, not
+  the app's text rules, so a link with blank news is a ticket here and a smudge in the app. WebPageTests runs it as it stands, in JavaScriptCore, against links the app writes. The second fills in the page and never shows the news.
+-->
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; base-uri 'none'; form-action 'none'">
+<meta name="referrer" content="no-referrer">
+<meta name="robots" content="noindex">
+<meta name="format-detection" content="telephone=no">
+<meta name="color-scheme" content="dark">
+<meta name="theme-color" content="#2F4E4A">
+<meta property="og:title" content="You've got a scratch-off ticket">
+<meta property="og:description" content="Open it in Scratchmail and scratch the foil.">
+<title>Scratchmail</title>
+<style>
+  :root {
+    --counter: #2F4E4A; --counter-edge: #24403C; --paper: #F3EBD6; --paper-shade: #E2D7BB; --receipt: #FBF8EF; --ink: #26252C;
+    --key: #1C2440; --loud: #D6381F; --warm: #EBAA1B; --cool: #0F6E6C;
+    --shade: #6E4714; --foil: #D6A645; --light: #FFF2BD; --print: #57300D;
+  }
+  * { box-sizing: border-box; margin: 0; }
+  body {
+    min-height: 100vh; padding: max(24px, env(safe-area-inset-top)) 20px max(32px, env(safe-area-inset-bottom));
+    display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 26px;
+    background: var(--counter) repeating-linear-gradient(0deg, transparent 0 47px, var(--counter-edge) 47px 48px);
+    color: var(--receipt); font: 17px/1.4 "Courier New", Courier, monospace; -webkit-text-size-adjust: 100%;
+  }
+  [hidden] { display: none !important; }
+  main { width: 100%; max-width: 360px; display: flex; flex-direction: column; align-items: center; gap: 26px; }
+  .big { font-family: "Rockwell", "Roboto Slab", "Arial Black", serif; font-weight: 800; text-transform: uppercase; letter-spacing: .01em; line-height: 1.05; }
+
+  .laid { width: 100%; transform: rotate(-1.2deg); filter: drop-shadow(6px 7px 0 #10201E); }
+  .ticket {
+    padding: 22px 18px 20px; overflow-wrap: anywhere; text-align: center;
+    background: var(--paper); color: var(--key);
+    -webkit-mask: radial-gradient(circle at 8px 0, transparent 4px, #000 4.5px) -8px 0 / 16px 100%;
+            mask: radial-gradient(circle at 8px 0, transparent 4px, #000 4.5px) -8px 0 / 16px 100%;
+  }
+  .ticket .big { font-size: clamp(34px, 11.5vw, 46px); color: var(--loud); text-shadow: 1.5px -1px 0 var(--warm); }
+  .game { display: flex; justify-content: space-between; font-size: 12px; font-weight: 700; text-transform: uppercase; border-bottom: 2px solid var(--key); padding-bottom: 6px; margin-bottom: 14px; }
+  .teaser { margin: 12px auto 0; padding: 6px 10px; display: inline-block; background: var(--key); color: var(--paper); font-weight: 700; max-height: 5.6em; overflow: hidden; }
+  .foil {
+    margin: 16px 0; height: 190px; display: grid; place-items: center; border: 3px solid var(--key); color: var(--print);
+    background:
+      repeating-linear-gradient(90deg, rgba(255,255,255,.10) 0 1px, transparent 1px 3px),
+      linear-gradient(112deg, var(--shade) 0%, var(--foil) 24%, var(--light) 46%, var(--foil) 60%, var(--shade) 100%);
+  }
+  .foil span { font-family: "Rockwell", "Roboto Slab", "Arial Black", serif; font-weight: 800; font-size: 25px; text-transform: uppercase; letter-spacing: .06em; border: 2px dashed var(--print); padding: 8px 14px; transform: rotate(-2deg); }
+  .from { font-weight: 700; font-size: 19px; max-height: 2.8em; overflow: hidden; }
+  .stamp { display: inline-block; margin-top: 12px; border: 2px solid var(--loud); color: var(--loud); padding: 2px 8px; font-size: 12px; font-weight: 700; letter-spacing: .12em; text-transform: uppercase; transform: rotate(1.4deg); }
+
+  .slip { width: 100%; background: var(--receipt); color: var(--ink); padding: 22px 20px; transform: rotate(.6deg); box-shadow: 5px 6px 0 #10201E; overflow-wrap: anywhere; }
+  .slip .big { font-size: 25px; margin-bottom: 10px; }
+  .slip p + p { margin-top: 10px; }
+  .buttons { width: 100%; display: flex; flex-direction: column; gap: 14px; }
+  .button { display: block; padding: 16px; text-align: center; text-decoration: none; font-weight: 700; background: var(--paper); color: #1C2440; border: 3px solid #1C2440; box-shadow: 4px 5px 0 #10201E; }
+  .button.loud { background: #D6381F; color: #FFFFFF; }
+  .button:active { transform: translate(3px, 4px); box-shadow: 1px 1px 0 #10201E; }
+  .button:focus-visible { outline: 3px solid #FFA22B; outline-offset: 3px; }
+  footer { font-size: 13px; color: #D9E2DD; text-align: center; max-width: 340px; }
+</style>
+</head>
+<body>
+<main>
+  <section id="ticket" class="laid" hidden><div class="ticket">
+    <div class="game"><span id="game"></span><span id="number"></span></div>
+    <h1 id="heading" class="big"></h1>
+    <p id="teaser" class="teaser"></p>
+    <div class="foil" aria-hidden="true"><span id="foil"></span></div>
+    <p id="from" class="from"></p>
+    <span id="stamp" class="stamp">Scratchmail</span>
+  </div></section>
+  <section id="slip" class="slip" hidden>
+    <h1 id="slipTitle" class="big"></h1>
+    <p id="slipText"></p>
+  </section>
+  <p id="soon" class="slip" hidden></p>
+  <nav class="buttons">
+    <a id="get" class="button loud" hidden></a>
+    <a id="open" class="button" hidden></a>
+  </nav>
+  <noscript><p class="slip">Someone sent you a scratch-off ticket. Open this link on an iPhone with Scratchmail to scratch it.<br><br>Te han mandado un boleto de rasca. Abre este enlace en un iPhone con Scratchmail para rascarlo.</p></noscript>
+</main>
+<footer id="footer"></footer>
+
+<script id="decoder">
+// The same format as CardLink.swift, version 1. Returns { state: "ticket", design, foil, art, stamped, news, from, teaser },
+// or { state: "empty" | "smudged" | "update" }. It uses nothing but the language itself, so the tests can run it.
+function readTicket(payload) {
+  "use strict";
+  const smudged = { state: "smudged" }, update = { state: "update" };
+  if (payload === "") return { state: "empty" };
+  if (payload.length > 11000 || payload.length % 4 === 1 || !/^[A-Za-z0-9_-]+$/.test(payload)) return smudged;
+
+  const alphabet = "ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789-_";
+  const bytes = [];
+  let bits = 0, waiting = 0;
+  for (const letter of payload) {
+    waiting = (waiting << 6) | alphabet.indexOf(letter);
+    bits += 6;
+    if (bits >= 8) {
+      bits -= 8;
+      bytes.push((waiting >> bits) & 0xFF);
+      waiting &= (1 << bits) - 1;
+    }
+  }
+  // One spelling per ticket: what is left over must be nothing.
+  if (waiting !== 0 || bytes.length < 3) return smudged;
+
+  // CRC-16/CCITT-FALSE over everything but the last two bytes, which hold it.
+  const body = bytes.slice(0, -2);
+  let sum = 0xFFFF;
+  for (const byte of body) {
+    sum ^= byte << 8;
+    for (let bit = 0; bit < 8; bit++) sum = sum & 0x8000 ? ((sum << 1) ^ 0x1021) & 0xFFFF : (sum << 1) & 0xFFFF;
+  }
+  if (sum !== ((bytes[bytes.length - 2] << 8) | bytes[bytes.length - 1])) return smudged;
+
+  if (body[0] !== 1) return update;
+  if (body.length < 5) return smudged;
+  const [, design, foil, art, flags] = body;
+  if (design < 1 || design > 6 || foil < 1 || foil > 5 || art > 10 || flags > 1) return update;
+
+  let at = 5;
+  function text() {
+    if (at >= body.length) return null;
+    let length = body[at++];
+    if (length >= 0x80) {
+      const high = body[at++];
+      // Two length bytes at most, and never a second one that says nothing.
+      if (high === undefined || high >= 0x80 || high === 0) return null;
+      length = (length & 0x7F) | (high << 7);
+    }
+    if (at + length > body.length) return null;
+    const escaped = body.slice(at, at + length).map(byte => "%" + (byte < 16 ? "0" : "") + byte.toString(16)).join("");
+    at += length;
+    try { return decodeURIComponent(escaped); } catch { return null; }
+  }
+  const news = text(), from = news === null ? null : text(), teaser = from === null ? null : text();
+  if (teaser === null || at !== body.length || news === "") return smudged;
+  return { state: "ticket", design, foil, art, stamped: flags === 1, news, from, teaser };
+}
+</script>
+
+<script id="page">
+// The page's App Store link, in this one place. Pending: the app has no App Store ID until it is set up in App Store
+// Connect. Then write "https://apps.apple.com/app/id" and the number here. While it is empty the page says the app is on
+// its way and shows no dead button.
+const APP_STORE_URL = "";
+
+// Keyed by the number in the link: name in English and Spanish, game number, and the four inks of TicketStock.swift.
+const DESIGNS = {
+  1: ["Big News", "Gran Noticia", "047", "#1C2440", "#D6381F", "#EBAA1B", "#0F6E6C"],
+  2: ["Shooting Stars", "Estrellas Fugaces", "112", "#14233F", "#E2482D", "#F4C542", "#3E8FB0"],
+  3: ["Hot Gossip", "Cotilleo Fresco", "088", "#1B1210", "#D31F26", "#F8CF1C", "#EE7A1A"],
+  4: ["Shop Cat", "Gato Tendero", "209", "#3A1620", "#D2353F", "#F2B632", "#2E7D5B"],
+  5: ["Howdy Partner", "Hola, Forastero", "161", "#33190E", "#9C2A1B", "#CF8B32", "#2F6B66"],
+  6: ["Disco Night", "Noche Disco", "077", "#3A1A12", "#D93A5E", "#F3A51E", "#E4622A"],
+};
+// Shade, metal, highlight and print of FoilStyle.swift.
+const FOILS = {
+  1: ["#6E4714", "#D6A645", "#FFF2BD", "#57300D"],
+  2: ["#4F5257", "#B3B5BA", "#FCFCFF", "#292E3D"],
+  3: ["#783630", "#DE9185", "#FFE8DB", "#61171F"],
+  4: ["#59240F", "#C26933", "#FFD19E", "#381208"],
+  5: ["#5C5C61", "#C7C9CC", "#FFFFFF", "#331A24"],
+};
+const WORDS = {
+  en: {
+    scratch: "Scratch here", from: name => "From " + name, get: "Get Scratchmail to scratch it", open: "Already have it? Open the ticket",
+    soon: "You need Scratchmail to scratch this, and it's on its way to the App Store. Keep the link. Your ticket doesn't go off.",
+    smudged: ["This ticket got smudged in the post", "Part of the link is missing or scrambled. Ask whoever sent it to send it again."],
+    empty: ["There's no ticket in this link", "The end of it has gone missing. Go back to the message and tap the whole link."],
+    update: ["Update Scratchmail to open this ticket", "It was printed on a newer machine than ours. Get the update from the App Store, then tap the link again."],
+    updateGet: "Find Scratchmail in the App Store",
+    footer: "The ticket is in the link itself. This page doesn't send it anywhere.",
+  },
+  es: {
+    scratch: "Rasca aquí", from: name => "De " + name, get: "Consigue Scratchmail para rascarlo", open: "¿Ya la tienes? Abre el boleto",
+    soon: "Para rascar este boleto necesitas Scratchmail, y está a punto de llegar a la App Store. Guarda el enlace, que el boleto no caduca.",
+    smudged: ["Este boleto se ha emborronado por el camino", "Al enlace le falta un trozo o ha llegado revuelto. Pide a quien te lo mandó que te lo mande otra vez."],
+    empty: ["En este enlace no hay ningún boleto", "Se ha perdido el final. Vuelve al mensaje y toca el enlace entero."],
+    update: ["Actualiza Scratchmail para abrir este boleto", "Se imprimió en una máquina más nueva que la nuestra. Actualiza en la App Store y vuelve a tocar el enlace."],
+    updateGet: "Busca Scratchmail en la App Store",
+    footer: "El boleto va dentro del propio enlace. Esta página no lo manda a ningún sitio.",
+  },
+};
+
+// Everything the page will show for a link, as plain data. The news is left out here, so nothing after this can show it.
+function describePage(payload, language, storeURL) {
+  const words = WORDS[language], ticket = readTicket(payload), page = {};
+  const store = storeURL ? { href: storeURL } : null;
+  if (ticket.state !== "ticket") {
+    [page.title, page.text] = words[ticket.state];
+    if (ticket.state === "update" && store) page.get = { href: storeURL, label: words.updateGet };
+    return page;
+  }
+  page.footer = words.footer;
+  const [english, spanish, game, key, loud, warm, cool] = DESIGNS[ticket.design], [shade, foil, light, print] = FOILS[ticket.foil];
+  page.ticket = {
+    name: language === "es" ? spanish : english, game, scratch: words.scratch, teaser: ticket.teaser,
+    from: ticket.from ? words.from(ticket.from) : "", stamped: ticket.stamped, inks: { key, loud, warm, cool, shade, foil, light, print },
+  };
+  if (store) page.get = { href: storeURL, label: words.get }; else page.soon = words.soon;
+  // The payload has passed the decoder, so it is letters, digits, - and _ only.
+  page.open = { href: "scratchmail://t/" + payload, label: words.open };
+  return page;
+}
+
+function show() {
+  const language = (navigator.language || "en").toLowerCase().startsWith("es") ? "es" : "en";
+  const page = describePage(location.hash.slice(1), language, APP_STORE_URL);
+  const byId = id => document.getElementById(id);
+  const fill = (id, text) => { byId(id).textContent = text || ""; byId(id).hidden = !text; };
+  const link = (id, target) => {
+    fill(id, target && target.label);
+    if (target) byId(id).href = target.href; else byId(id).removeAttribute("href");
+  };
+  document.documentElement.lang = language;
+  byId("ticket").hidden = !page.ticket;
+  byId("slip").hidden = !page.title;
+  if (page.ticket) {
+    const { name, game, scratch, teaser, from, stamped, inks } = page.ticket;
+    for (const ink in inks) document.documentElement.style.setProperty("--" + ink, inks[ink]);
+    fill("game", "Scratchmail");
+    fill("number", "Nº " + game);
+    fill("heading", name);
+    fill("foil", scratch);
+    fill("teaser", teaser);
+    fill("from", from);
+    byId("stamp").hidden = !stamped;
+  }
+  fill("slipTitle", page.title);
+  fill("slipText", page.text);
+  fill("soon", page.soon);
+  link("get", page.get);
+  link("open", page.open);
+  fill("footer", page.footer);
+}
+if (typeof document !== "undefined") {
+  show();
+  addEventListener("hashchange", show);
+}
+</script>
+</body>
+</html>

@@ -1,0 +1,12 @@
+{
+  "applinks": {
+    "details": [
+      {
+        "appIDs": ["EP9GA36X8K.com.nomadicspaces.scratchmail"],
+        "components": [
+          { "/": "/scratchmail/t/*", "comment": "A scratch-off ticket. It is in the fragment, which is not sent to a server." }
+        ]
+      }
+    ]
+  }
+}
